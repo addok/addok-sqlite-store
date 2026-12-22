@@ -35,17 +35,14 @@ class SQLiteStore:
                 yield key.encode(), data
 
     def upsert(self, *docs):
-        self.lock.acquire()
-        with self.conn as conn:
+        with self.lock, self.conn as conn:
             conn.executemany('INSERT OR REPLACE INTO addok '
                              '(key, data) VALUES (?,?)', docs)
-        self.lock.release()
 
     def remove(self, *keys):
-        self.lock.acquire()
-        with self.conn as conn:
-            conn.executemany('DELETE FROM addok WHERE key=?', (keys, ))
-        self.lock.release()
+        with self.lock, self.conn as conn:
+            conn.executemany('DELETE FROM addok WHERE key=?',
+                             [(key, ) for key in keys])
 
     def flushdb(self):
         os.unlink(self.db_path)

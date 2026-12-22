@@ -9,4 +9,5 @@ def pytest_configure():
 
 def pytest_runtest_teardown():
     from addok.ds import DS
-    DS.conn.execute('DELETE FROM addok')
+    with DS.conn as conn:  # Commit, or the last rows stay for the next run.
+        conn.execute('DELETE FROM addok')
