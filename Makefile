@@ -7,6 +7,9 @@ test:
 testcoverage:
 	python -m pytest --cov-report lcov --cov=addok_sqlite_store tests/
 
+lint:
+	ruff check addok_sqlite_store tests
+
 clean:
 	rm -rf dist/ build/
 
