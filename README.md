@@ -16,7 +16,7 @@ Each search reads documents from this file: put it on a fast disk (SSD or NVMe).
 
 ## Configuration
 
-Add this to the [configuration file](https://addok.readthedocs.io/en/latest/config/) of addok:
+Add this to the [configuration file](https://addok.org/docs/config/) of addok:
 
 ```python
 DOCUMENT_STORE_PYPATH = 'addok_sqlite_store.SQLiteStore'
@@ -38,7 +38,7 @@ The documents that are already in Redis are not moved. If you have imported data
 ## More
 
 - [Changelog](https://github.com/addok/addok-sqlite-store/blob/main/CHANGELOG.md)
-- [Documentation of addok](https://addok.readthedocs.io/en/latest/)
+- [Documentation of addok](https://addok.org/docs/)
 - Ask a question on the [forum](https://forum.geocommuns.fr/c/adresses/addok-le-geocodeur/17), in
   French or in English
 - Report a problem in the [issues of addok](https://github.com/addok/addok/issues)
